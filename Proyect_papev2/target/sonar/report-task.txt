@@ -1,0 +1,6 @@
+projectKey=ElizaPos
+serverUrl=http://localhost:9000
+serverVersion=26.12.0.136340
+dashboardUrl=http://localhost:9000/dashboard?id=ElizaPos
+ceTaskId=76f02d35-9acb-43fa-b939-d9a1b455c6da
+ceTaskUrl=http://localhost:9000/api/ce/task?id=76f02d35-9acb-43fa-b939-d9a1b455c6da

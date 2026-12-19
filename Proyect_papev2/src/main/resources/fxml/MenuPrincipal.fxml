@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="700.0" prefWidth="1050.0" style="-fx-background-color: #F8F6FC;" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.MenuPrincipalController">
+   <top>
+      <VBox>
+         <children>
+            <HBox alignment="CENTER" prefHeight="55.0" style="-fx-background-color: #C7B8EA; -fx-padding: 10;">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="PUNTO DE VENTA - PAPELERÍA ELIZABETH" textFill="#3A2B5B" />
+               </children>
+            </HBox>
+            <!-- Barra de sesión: usuario, inicio, tiempo en el sistema y caducidad -->
+            <HBox alignment="CENTER_LEFT" spacing="25.0" style="-fx-background-color: #EEE8F8; -fx-padding: 6 15 6 15;">
+               <children>
+                  <Label fx:id="lblUsuarioSesion" style="-fx-font-weight: bold;" text="👤 Usuario" textFill="#3A2B5B" />
+                  <Label fx:id="lblInicioSesion" text="Inicio: --" textFill="#3A2B5B" />
+                  <Label fx:id="lblTiempoSesion" text="⏱ En el sistema: 00:00:00" textFill="#3A2B5B" />
+                  <Label fx:id="lblCaducidadSesion" text="Sesión vigente hasta: --" textFill="#3A2B5B" />
+                  <Pane HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#cerrarSesion" style="-fx-background-color: #FFCDD2; -fx-text-fill: #B71C1C; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="⎋ Cerrar sesión" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <!-- PESTAÑA 1: INVENTARIO -->
+          <Tab text="📦 Control de Inventario">
+               <content>
+                  <VBox spacing="12.0" style="-fx-padding: 15;">
+                     <children>
+                        <GridPane hgap="15.0" style="-fx-background-color: #EEE8F8; -fx-background-radius: 10; -fx-padding: 15;" vgap="10.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="NEVER" minWidth="120.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                            <ColumnConstraints hgrow="NEVER" minWidth="120.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="30.0" />
+                            <RowConstraints minHeight="30.0" />
+                            <RowConstraints minHeight="30.0" />
+                            <RowConstraints minHeight="30.0" />
+                          </rowConstraints>
+                           <children>
+                              <Label style="-fx-font-weight: bold;" text="Código Producto:" textFill="#3A2B5B" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                              <TextField fx:id="txtCodigo" promptText="Ej. 101918743" style="-fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Nombre Artículo:" textFill="#3A2B5B" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                              <TextField fx:id="txtNombre" promptText="Ej. Cuaderno" style="-fx-background-radius: 5;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Descripción:" textFill="#3A2B5B" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtDescripcion" promptText="Ej. Raya 100 hojas" style="-fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Precio Compra ($):" textFill="#3A2B5B" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtPrecioCompra" promptText="0.00" style="-fx-background-radius: 5;" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Precio Venta ($):" textFill="#3A2B5B" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                              <TextField fx:id="txtPrecioVenta" promptText="0.00" style="-fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Stock Actual:" textFill="#3A2B5B" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                              <TextField fx:id="txtStockActual" promptText="0" style="-fx-background-radius: 5;" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Stock Mínimo:" textFill="#3A2B5B" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                              <TextField fx:id="txtStockMinimo" promptText="5" style="-fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                              <Label style="-fx-font-weight: bold;" text="Fecha Caducidad:" textFill="#3A2B5B" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                              <DatePicker fx:id="dpCaducidad" maxWidth="Infinity" promptText="Opcional" style="-fx-background-radius: 5;" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
+
+                        <HBox alignment="CENTER" spacing="20.0" style="-fx-padding: 5 0 5 0;">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#guardarProducto" prefWidth="120.0" style="-fx-background-color: #C8E6C9; -fx-text-fill: #1B5E20; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Guardar" />
+                              <Button mnemonicParsing="false" onAction="#actualizarProducto" prefWidth="120.0" style="-fx-background-color: #FFF9C4; -fx-text-fill: #5D4037; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Actualizar" />
+                              <Button mnemonicParsing="false" onAction="#eliminarProducto" prefWidth="120.0" style="-fx-background-color: #FFCDD2; -fx-text-fill: #B71C1C; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Eliminar" />
+                              <Button mnemonicParsing="false" onAction="#limpiarCampos" prefWidth="120.0" style="-fx-background-color: #E0E0E0; -fx-text-fill: #424242; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Limpiar" />
+                           </children>
+                        </HBox>
+
+                        <TableView fx:id="tblProductos" prefHeight="300.0" VBox.vgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="colCodigo" prefWidth="150.0" text="Código" />
+                            <TableColumn fx:id="colNombre" prefWidth="200.0" text="Nombre" />
+                            <TableColumn fx:id="colDescripcion" prefWidth="220.0" text="Descripción" />
+                            <TableColumn fx:id="colPrecioCompra" prefWidth="110.0" text="P. Compra" />
+                            <TableColumn fx:id="colPrecioVenta" prefWidth="110.0" text="P. Venta" />
+                            <TableColumn fx:id="colStock" prefWidth="90.0" text="Stock" />
+                            <TableColumn fx:id="colStockMin" prefWidth="90.0" text="Stock Mín." />
+                            <TableColumn fx:id="colCaducidad" prefWidth="110.0" text="Caduca" />
+                          </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+
+          <!-- PESTAÑA 2: VENTAS -->
+          <Tab text="🛒 Ventas">
+               <content>
+                  <HBox spacing="15.0" style="-fx-padding: 15;">
+                     <children>
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #EEE8F8; -fx-background-radius: 10; -fx-padding: 12;">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Código de Barras:" textFill="#3A2B5B" />
+                                    <TextField fx:id="txtVentaCodigo" onAction="#agregarProductoCarrito" prefWidth="220.0" promptText="Escanee o escriba código" style="-fx-background-radius: 5;" />
+                                    <Label style="-fx-font-weight: bold;" text="Cantidad:" textFill="#3A2B5B" />
+                                    <TextField fx:id="txtVentaCantidad" prefWidth="70.0" style="-fx-background-radius: 5;" text="1" />
+                                    <Button mnemonicParsing="false" onAction="#agregarProductoCarrito" style="-fx-background-color: #C7B8EA; -fx-text-fill: #3A2B5B; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="➕ Agregar" />
+                                 </children>
+                              </HBox>
+                              
+                              <TableView fx:id="tblCarrito" prefHeight="400.0" VBox.vgrow="ALWAYS">
+                                <columns>
+                                  <TableColumn fx:id="colCartCodigo" prefWidth="130.0" text="Código" />
+                                  <TableColumn fx:id="colCartNombre" prefWidth="230.0" text="Producto" />
+                                  <TableColumn fx:id="colCartPrecio" prefWidth="100.0" text="Precio Unit." />
+                                  <TableColumn fx:id="colCartCantidad" prefWidth="90.0" text="Cantidad" />
+                                  <TableColumn fx:id="colCartSubtotal" prefWidth="110.0" text="Subtotal ($)" />
+                                </columns>
+                              </TableView>
+
+                              <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                                 <children>
+                                    <Button mnemonicParsing="false" onAction="#quitarProductoCarrito" style="-fx-background-color: #FFCDD2; -fx-text-fill: #B71C1C; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="🗑 Quitar Item Seleccionado" />
+                                    <Button mnemonicParsing="false" onAction="#vaciarCarrito" style="-fx-background-color: #E0E0E0; -fx-text-fill: #424242; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Limpiar Carrito" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+
+                        <VBox prefWidth="320.0" spacing="15.0" style="-fx-background-radius: 10; -fx-background-color: #EEE8F8; -fx-padding: 20;">
+                           <children>
+                              <Label style="-fx-font-weight: bold; -fx-font-size: 16px;" text="RESUMEN DE VENTA" textFill="#3A2B5B" />
+                              <Separator />
+                              
+                              <VBox spacing="5.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Cliente:" textFill="#3A2B5B" />
+                                    <ComboBox fx:id="cmbClientes" prefWidth="280.0" style="-fx-background-radius: 5;" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="5.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Método de Pago:" textFill="#3A2B5B" />
+                                    <ComboBox fx:id="cmbMetodoPago" prefWidth="280.0" style="-fx-background-radius: 5;" />
+                                 </children>
+                              </VBox>
+
+                              <Separator />
+
+                              <VBox alignment="CENTER" style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-padding: 15;">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="TOTAL A PAGAR" textFill="#757575" />
+                                    <Label fx:id="lblTotalVenta" style="-fx-font-weight: bold; -fx-font-size: 22px;" text="\$0.00" textFill="#2E7D32" />
+                                 </children>
+                              </VBox>
+
+                              <GridPane hgap="10.0" vgap="10.0">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="NEVER" minWidth="90.0" />
+                                  <ColumnConstraints hgrow="ALWAYS" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                  <RowConstraints minHeight="30.0" />
+                                  <RowConstraints minHeight="30.0" />
+                                </rowConstraints>
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Paga con ($):" textFill="#3A2B5B" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtPagaCon" onKeyReleased="#calcularCambio" style="-fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    
+                                    <Label style="-fx-font-weight: bold;" text="Cambio ($):" textFill="#3A2B5B" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <Label fx:id="lblCambio" style="-fx-font-weight: bold; -fx-font-size: 16px;" text="\$0.00" textFill="#1565C0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                 </children>
+                              </GridPane>
+
+                              <Pane VBox.vgrow="ALWAYS" />
+
+                              <Button mnemonicParsing="false" onAction="#procesarVenta" prefHeight="45.0" prefWidth="280.0" style="-fx-background-color: #C8E6C9; -fx-text-fill: #1B5E20; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-weight: bold; -fx-font-size: 15px;" text="✔ FINALIZAR VENTA" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </content>
+          </Tab>
+
+          <!-- PESTAÑA 3: CLIENTES -->
+          <Tab text="👥 Clientes">
+               <content>
+                  <VBox spacing="12.0" style="-fx-padding: 15;">
+                     <children>
+                        <GridPane hgap="15.0" style="-fx-background-color: #EEE8F8; -fx-background-radius: 10; -fx-padding: 15;" vgap="10.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="NEVER" minWidth="120.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                            <ColumnConstraints hgrow="NEVER" minWidth="120.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="30.0" />
+                            <RowConstraints minHeight="30.0" />
+                            <RowConstraints minHeight="30.0" />
+                          </rowConstraints>
+                           <children>
+                              <Label style="-fx-font-weight: bold;" text="Nombre Completo:" textFill="#3A2B5B" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                              <TextField fx:id="txtClienteNombre" promptText="Ej. María López" style="-fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Teléfono:" textFill="#3A2B5B" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                              <TextField fx:id="txtClienteTelefono" promptText="Ej. 555-1234567" style="-fx-background-radius: 5;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Saldo Pendiente ($):" textFill="#3A2B5B" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtClienteSaldo" promptText="0.00" style="-fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
+
+                        <HBox alignment="CENTER" spacing="20.0" style="-fx-padding: 5 0 5 0;">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#guardarCliente" prefWidth="120.0" style="-fx-background-color: #C8E6C9; -fx-text-fill: #1B5E20; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Guardar" />
+                              <Button mnemonicParsing="false" onAction="#actualizarCliente" prefWidth="120.0" style="-fx-background-color: #FFF9C4; -fx-text-fill: #5D4037; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Actualizar" />
+                              <Button mnemonicParsing="false" onAction="#eliminarCliente" prefWidth="120.0" style="-fx-background-color: #FFCDD2; -fx-text-fill: #B71C1C; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Eliminar" />
+                              <Button mnemonicParsing="false" onAction="#limpiarCamposCliente" prefWidth="120.0" style="-fx-background-color: #E0E0E0; -fx-text-fill: #424242; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="Limpiar" />
+                           </children>
+                        </HBox>
+
+                        <TableView fx:id="tblClientes" prefHeight="350.0" VBox.vgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="colClienteId" prefWidth="80.0" text="ID" />
+                            <TableColumn fx:id="colClienteNombre" prefWidth="350.0" text="Nombre del Cliente" />
+                            <TableColumn fx:id="colClienteTelefono" prefWidth="250.0" text="Teléfono" />
+                            <TableColumn fx:id="colClienteSaldo" prefWidth="180.0" text="Saldo Pendiente ($)" />
+                          </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+
+          <!-- PESTAÑA 4: REPORTES -->
+          <Tab text="📊 Reportes">
+               <content>
+                  <VBox spacing="15.0" style="-fx-padding: 15;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #EEE8F8; -fx-background-radius: 10; -fx-padding: 12;">
+                           <children>
+                              <Label style="-fx-font-weight: bold;" text="Desde:" textFill="#3A2B5B" />
+                              <DatePicker fx:id="dpFechaInicio" style="-fx-background-radius: 5;" />
+                              
+                              <Label style="-fx-font-weight: bold;" text="Hasta:" textFill="#3A2B5B" />
+                              <DatePicker fx:id="dpFechaFin" style="-fx-background-radius: 5;" />
+                              
+                              <Button mnemonicParsing="false" onAction="#generarReporte" style="-fx-background-color: #C7B8EA; -fx-text-fill: #3A2B5B; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="🔍 Consultar" />
+                              
+                              <Button mnemonicParsing="false" onAction="#exportarPDF" style="-fx-background-color: #FFCDD2; -fx-text-fill: #B71C1C; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="📄 Exportar PDF" />
+                              <Button mnemonicParsing="false" onAction="#exportarExcel" style="-fx-background-color: #C8E6C9; -fx-text-fill: #1B5E20; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="📊 Exportar Excel" />
+                           </children>
+                        </HBox>
+
+                        <HBox spacing="15.0">
+                           <children>
+                              <VBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #E8F5E9; -fx-background-radius: 8; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="TOTAL VENDIDO" textFill="#2E7D32" />
+                                    <Label fx:id="lblReporteTotalVentas" style="-fx-font-weight: bold; -fx-font-size: 20px;" text="\$0.00" textFill="#1B5E20" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #E3F2FD; -fx-background-radius: 8; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="NÚMERO DE VENTAS" textFill="#1565C0" />
+                                    <Label fx:id="lblReporteNumVentas" style="-fx-font-weight: bold; -fx-font-size: 20px;" text="0" textFill="#0D47A1" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <TableView fx:id="tblReporteVentas" prefWidth="500.0" HBox.hgrow="ALWAYS">
+                                <columns>
+                                  <TableColumn fx:id="colRepIdVenta" prefWidth="75.0" text="ID Venta" />
+                                  <TableColumn fx:id="colRepFecha" prefWidth="140.0" text="Fecha / Hora" />
+                                  <TableColumn fx:id="colRepCliente" prefWidth="150.0" text="Cliente" />
+                                  <TableColumn fx:id="colRepPago" prefWidth="110.0" text="M. Pago" />
+                                  <TableColumn fx:id="colRepTotal" prefWidth="100.0" text="Total ($)" />
+                                </columns>
+                              </TableView>
+
+                              <VBox style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <BarChart fx:id="chartVentas" title="Ventas por Fecha" VBox.vgrow="ALWAYS">
+                                      <xAxis>
+                                        <CategoryAxis label="Fecha" side="BOTTOM" />
+                                      </xAxis>
+                                      <yAxis>
+                                        <NumberAxis label="Monto ($)" side="LEFT" />
+                                      </yAxis>
+                                    </BarChart>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+
+          <!-- PESTAÑA 5: BITÁCORA DE SESIONES -->
+          <Tab text="🕒 Sesiones">
+               <content>
+                  <VBox spacing="15.0" style="-fx-padding: 15;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #EEE8F8; -fx-background-radius: 10; -fx-padding: 12;">
+                           <children>
+                              <Label style="-fx-font-weight: bold;" text="Desde:" textFill="#3A2B5B" />
+                              <DatePicker fx:id="dpSesionInicio" style="-fx-background-radius: 5;" />
+                              <Label style="-fx-font-weight: bold;" text="Hasta:" textFill="#3A2B5B" />
+                              <DatePicker fx:id="dpSesionFin" style="-fx-background-radius: 5;" />
+                              <Button mnemonicParsing="false" onAction="#consultarSesiones" style="-fx-background-color: #C7B8EA; -fx-text-fill: #3A2B5B; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;" text="🔍 Consultar" />
+                           </children>
+                        </HBox>
+
+                        <HBox spacing="15.0">
+                           <children>
+                              <VBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #E3F2FD; -fx-background-radius: 8; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="NÚMERO DE SESIONES" textFill="#1565C0" />
+                                    <Label fx:id="lblSesionesNum" style="-fx-font-weight: bold; -fx-font-size: 20px;" text="0" textFill="#0D47A1" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #E8F5E9; -fx-background-radius: 8; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="DURACIÓN TOTAL EN EL SISTEMA (HH:MM:SS)" textFill="#2E7D32" />
+                                    <Label fx:id="lblSesionesTiempoTotal" style="-fx-font-weight: bold; -fx-font-size: 20px;" text="00:00:00" textFill="#1B5E20" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <TableView fx:id="tblSesiones" VBox.vgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="colSesUsuario" prefWidth="150.0" text="Usuario" />
+                            <TableColumn fx:id="colSesFechaInicio" prefWidth="100.0" text="Fecha inicio" />
+                            <TableColumn fx:id="colSesHoraInicio" prefWidth="90.0" text="Hora inicio" />
+                            <TableColumn fx:id="colSesFechaSalida" prefWidth="100.0" text="Fecha salida" />
+                            <TableColumn fx:id="colSesHoraSalida" prefWidth="90.0" text="Hora salida" />
+                            <TableColumn fx:id="colSesDuracion" prefWidth="110.0" text="Duración" />
+                            <TableColumn fx:id="colSesCaducidad" prefWidth="150.0" text="Caducidad sesión" />
+                            <TableColumn fx:id="colSesEstado" prefWidth="110.0" text="Estado" />
+                          </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.LoginController">
+   <children>
+      <!-- Imagen Ilustrativa de Fondo con Logo -->
+      <ImageView fx:id="imgFondo" fitHeight="500.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="false">
+         <image>
+            <Image url="@/images/fondo_papeleria.png" />
+         </image>
+      </ImageView>
+
+      <!-- Tarjeta Flotante de Inicio de Sesión -->
+      <VBox alignment="CENTER" layoutX="430.0" layoutY="45.0" prefHeight="410.0" prefWidth="320.0" spacing="15.0" style="-fx-background-color: rgba(255, 255, 255, 0.93); -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(140, 120, 200, 0.25), 15, 0, 0, 8); -fx-padding: 30;">
+         <children>
+            <!-- Icono Superior -->
+            <Label text="👤" textFill="#9874f8">
+               <font>
+                  <Font size="34.0" />
+               </font>
+            </Label>
+            
+            <Label text="Iniciar Sesión" textFill="#4A3B6B">
+               <font>
+                  <Font name="System Italic" size="22.0" />
+               </font>
+            </Label>
+            
+            <!-- Campo de Usuario con Icono y Subrayado -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-border-color: 0 0 1 0 #CCCCCC; -fx-padding: 5 0 5 0;">
+               <children>
+                  <Label text="👤" textFill="#9874f8">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtUsuario" promptText="Usuario" style="-fx-background-color: transparent; -fx-prompt-text-fill: #999999;" HBox.hgrow="ALWAYS" />
+               </children>
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </HBox>
+            
+            <!-- Campo de Contraseña con Icono y Subrayado -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-border-color: 0 0 1 0 #CCCCCC; -fx-padding: 5 0 5 0;">
+               <children>
+                  <Label text="🔒" textFill="#9874f8">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <PasswordField fx:id="txtPassword" promptText="Contraseña" style="-fx-background-color: transparent; -fx-prompt-text-fill: #999999;" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            
+            <!-- Botón Púrpura/Lila -->
+            <Button fx:id="btnIngresar" mnemonicParsing="false" onAction="#iniciarSesion" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #9874F8; -fx-text-fill: #FFFFFF; -fx-background-radius: 6; -fx-cursor: hand;" text="Iniciar Sesión">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
